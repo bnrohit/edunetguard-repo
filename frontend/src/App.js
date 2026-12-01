@@ -433,6 +433,15 @@ function App() {
             </p>
           </div>
 
+          <div className="flex flex-wrap gap-2 mb-3" aria-label="Quick monitor views">
+            {[['all', 'All monitors'], ['attention', 'Needs attention'], ['down', 'Down'], ['maintenance', 'Maintenance']].map(([value, label]) => (
+              <button key={value} type="button" aria-pressed={statusFilter === value}
+                onClick={() => { setStatusFilter(value); setQuery(''); setGroupFilter('all'); }}
+                className={'px-4 py-2 rounded-xl border text-sm font-semibold ' + (statusFilter === value ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200')}>
+                {label} ({value === 'all' ? services.length : services.filter(s => value === 'attention' ? ['down', 'pending'].includes(s.status) : s.status === value).length})
+              </button>
+            ))}
+          </div>
           <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm mb-5">
             <div className="grid grid-cols-1 lg:grid-cols-[1fr_190px_240px_auto] gap-3">
               <label className="relative block">
@@ -440,7 +449,7 @@ function App() {
                 <input
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Search service, group, or message..."
+                  aria-label="Search service, group, or message" placeholder="Search service, group, or message..."
                   className="w-full h-11 rounded-xl border border-slate-200 pl-10 pr-3 text-sm outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-400"
                 />
               </label>
@@ -448,7 +457,7 @@ function App() {
               <label className="relative">
                 <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                 <select
-                  value={statusFilter}
+                  aria-label="Filter monitor status" value={statusFilter}
                   onChange={(event) => setStatusFilter(event.target.value)}
                   className="w-full h-11 rounded-xl border border-slate-200 pl-10 pr-3 text-sm bg-white outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-400"
                 >
@@ -462,7 +471,7 @@ function App() {
               </label>
 
               <select
-                value={groupFilter}
+                aria-label="Filter operational group" value={groupFilter}
                 onChange={(event) => setGroupFilter(event.target.value)}
                 className="w-full h-11 rounded-xl border border-slate-200 px-3 text-sm bg-white outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-400"
               >
